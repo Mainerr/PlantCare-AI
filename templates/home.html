@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}PlantCare AI{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+<div class="container hero-grid">
+
+<div class="hero-text">
+
+<h1>
+AI-Powered <br>
+<span>Plant Disease Detection</span>
+</h1>
+
+<p>
+Protect your crops with cutting edge artificial intelligence.
+Instant disease identification for healthier plants and better yields.
+</p>
+
+<div class="hero-buttons">
+
+<a href="{{ url_for('upload') }}" class="btn-main">
+Upload Image
+</a>
+
+<a href="#" class="btn-outline">
+Learn More
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+
+<img src="{{ url_for('static', filename='images/hero.jpg') }}">
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="features">
+
+<h2>Why Choose PlantCare AI?</h2>
+
+<div class="feature-grid">
+
+<div class="feature-card">
+<h3>Instant Detection</h3>
+<p>Get results in seconds using advanced AI trained on thousands of plant images.</p>
+</div>
+
+<div class="feature-card">
+<h3>High Accuracy</h3>
+<p>Powered by MobileNetV2 architecture for accurate classification.</p>
+</div>
+
+<div class="feature-card">
+<h3>Easy to Use</h3>
+<p>Simple interface — upload a photo and get instant diagnosis.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="stats">
+
+<div class="stat">
+<h3>38+</h3>
+<p>Plant Diseases</p>
+</div>
+
+<div class="stat">
+<h3>95%</h3>
+<p>Accuracy Rate</p>
+</div>
+
+<div class="stat">
+<h3>10+</h3>
+<p>Plant Species</p>
+</div>
+
+<div class="stat">
+<h3>24/7</h3>
+<p>Available</p>
+</div>
+
+</section>
+
+
+<section class="cta">
+
+<h2>Ready to Protect Your Plants?</h2>
+
+<p>
+Start detecting plant diseases now with our AI powered system
+</p>
+
+<a href="{{ url_for('upload') }}" class="btn-light">
+Get Started Now
+</a>
+
+</section>
+
+
+<section class="about">
+
+<h3>About Plant Disease Detection System</h3>
+
+<p>
+Our advanced AI powered platform uses MobileNetV2 and transfer learning
+to accurately identify plant diseases from leaf images. With a large dataset
+of plant conditions and diseases, we help farmers and gardeners
+make informed decisions about plant health.
+</p>
+
+</section>
+
+{% endblock %}

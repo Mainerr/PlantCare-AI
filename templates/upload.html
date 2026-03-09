@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Image – PlantCare AI{% endblock %}
+
+{% block content %}
+<section class="section light">
+  <div class="container">
+    <h1 class="page-title">Upload Plant Image</h1>
+    <p class="page-subtitle">
+      Drag and drop a leaf photo or choose a file from your device.
+    </p>
+
+    <div class="upload-layout">
+      <div class="card upload-card">
+        <form id="upload-form">
+          <div id="drop-zone" class="drop-zone">
+            <div class="drop-icon">⬆️</div>
+            <h2>Drag & Drop Image Here</h2>
+            <p>or click to browse from your device</p>
+            <p class="drop-hint">
+              Supported: JPG, JPEG, PNG – Max size 10MB
+            </p>
+            <input
+              type="file"
+              id="file-input"
+              name="file"
+              accept="image/*"
+              hidden
+            />
+          </div>
+
+          <div class="upload-actions">
+            <button type="button" id="choose-btn" class="btn btn-primary">
+              Choose Image
+            </button>
+            <button type="submit" class="btn btn-secondary" id="analyze-btn">
+              Analyze Image
+            </button>
+          </div>
+
+          <div id="preview-container"></div>
+            <p id="upload-status" class="upload-status"></p>
+        </form>
+      </div>
+
+      <div class="card tips-card">
+        <h2>Tips for Best Results</h2>
+        <ul class="tips-list">
+          <li>Take photos in good natural lighting.</li>
+          <li>Focus on the affected area of the leaf.</li>
+          <li>Hold the camera steady and close.</li>
+          <li>Avoid blurry or very small images.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const dropZone = document.getElementById("drop-zone");
+  const fileInput = document.getElementById("file-input");
+  const chooseBtn = document.getElementById("choose-btn");
+  const form = document.getElementById("upload-form");
+  const statusEl = document.getElementById("upload-status");
+  const analyzeBtn = document.getElementById("analyze-btn");
+
+  let selectedFile = null;
+
+  function setStatus(message, type = "info") {
+    statusEl.textContent = message;
+    statusEl.className = "upload-status " + type;
+  }
+
+  chooseBtn.addEventListener("click", () => fileInput.click());
+
+  fileInput.addEventListener("change", (e) => {
+    selectedFile = e.target.files[0];
+    if (selectedFile) {
+      setStatus("Selected: " + selectedFile.name, "success");
+    }
+  });
+
+  dropZone.addEventListener("click", () => fileInput.click());
+
+  dropZone.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dropZone.classList.add("dragover");
+  });
+
+  dropZone.addEventListener("dragleave", (e) => {
+    e.preventDefault();
+    dropZone.classList.remove("dragover");
+  });
+
+  dropZone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropZone.classList.remove("dragover");
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      selectedFile = e.dataTransfer.files[0];
+      fileInput.files = e.dataTransfer.files;
+      setStatus("Selected: " + selectedFile.name, "success");
+    }
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!selectedFile) {
+      setStatus("Please select an image first.", "error");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", selectedFile);
+
+    setStatus("Analyzing image, please wait...", "info");
+    analyzeBtn.disabled = true;
+
+    try {
+      const response = await fetch("{{ url_for('predict') }}", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await response.json();
+      if (response.ok && data.success) {
+        window.location.href = "{{ url_for('result') }}";
+      } else {
+        setStatus(data.error || "An error occurred while analyzing.", "error");
+      }
+    } catch (err) {
+      setStatus("Network error. Please try again.", "error");
+    } finally {
+      analyzeBtn.disabled = false;
+    }
+  });
+</script>
+{% endblock %}

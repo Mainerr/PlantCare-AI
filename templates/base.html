@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{% block title %}PlantCare AI{% endblock %}</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="container nav">
+
+<div class="logo">
+    <img src="{{ url_for('static', filename='images/logo_bg (2).png') }}" class="logo-img">
+    <span>PlantCare AI</span>
+</div>
+<nav>
+
+<nav>
+<a href="{{ url_for('home') }}">Home</a>
+<a href="{{ url_for('about') }}">About</a>
+<a href="{{ url_for('upload') }}" class="btn-nav">Get Started</a>
+</nav>
+
+</div>
+
+</header>
+
+{% block content %}
+{% endblock %}
+
+<footer class="footer">
+
+<p>© 2025 Smart Bridge Hyderabad. All rights reserved.</p>
+
+</footer>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>
